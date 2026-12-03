@@ -62,7 +62,7 @@ for await (const chunk of dec.stdout!) {
     if (fill < FRAME) break;
     img.data.set(buf); x.putImageData(img, 0, 0);
     x.drawImage(title, 0, 0);
-    drawCaption(x, n / FPS, VW / 2, 1372, 54);
+    drawCaption(x, n / FPS, VW / 2, 1372, 54, 800);   // the English line shrinks to stay inside x 135–945
     if (!enc.stdin.write(Buffer.from(c.data()))) await new Promise((ok) => enc.stdin.once("drain", ok));
     fill = 0; n++;
     if (n % 600 === 0) process.stderr.write(`[vertical] ${(n / FPS).toFixed(0)} s\n`);

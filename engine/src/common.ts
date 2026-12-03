@@ -23,14 +23,16 @@ export const C = {
   ice: "#9ED3F0", iceDeep: "#3E86BF", iceLine: "#2C6E9E", frost: "#DCEAF2", green: "#22955A",
 };
 
+/** First path that exists (Windows first, then macOS), so digits, mono and Japanese get a real face on either system. */
+const first = (...files: string[]) => files.find((f) => f && fs.existsSync(f)) ?? files[0];
 const FONTS: Array<[string, string]> = [
   [path.join(PROJECT, "fonts", "SmileySans-Oblique.ttf"), "Display"],
   [path.join(PROJECT, "fonts", "NotoSansSC-Bold.otf"), "Sans"],
-  ["C:/Windows/Fonts/bahnschrift.ttf", "Num"],
-  ["C:/Windows/Fonts/consola.ttf", "Mono"],
-  ["C:/Windows/Fonts/consolab.ttf", "MonoB"],
+  [first("C:/Windows/Fonts/bahnschrift.ttf", "/System/Library/Fonts/Supplemental/DIN Alternate Bold.ttf"), "Num"],
+  [first("C:/Windows/Fonts/consola.ttf", "/System/Library/Fonts/SFNSMono.ttf", "/System/Library/Fonts/Menlo.ttc"), "Mono"],
+  [first("C:/Windows/Fonts/consolab.ttf", "/System/Library/Fonts/SFNSMono.ttf", "/System/Library/Fonts/Menlo.ttc"), "MonoB"],
   [path.join(PROJECT, "fonts", "DSEG7Classic-Bold.ttf"), "LCD"],
-  [CONFIG.jpFont, "JP"],
+  [first(CONFIG.jpFont, "/System/Library/Fonts/Hiragino Sans GB.ttc"), "JP"],
   [CONFIG.serifFont, "Serif"],
 ];
 let fontsDone = false;

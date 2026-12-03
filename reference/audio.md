@@ -41,9 +41,11 @@ Run `npm run bgm` for tempo, pulse and a 2-second energy sparkline of every trac
   counters/machines (tickerFast, printer, install, tickRun, gears, wheel, press), money (coin, coins, coinsFast),
   objects/bodies (drawer, drop, hanger, rope, ice, crack, sand, exhale, heart, zap, alarm, bellSoft…), ambience
   (birds, waves, sea).
-- Every scene change gets a whoosh/page; every kinetic word a pop or slam; every stamp a stamp; every count a ticker;
-  every ✗ an xHit; frame 0 a hitOpen. Effects that *mean* something (a drawer for a freezer, coins for money, a creak
-  for strings) beat generic ones.
+- **In the hook (first ~20 s)** effects can be dense: frame 0 a hitOpen, a slam on the key word, an xHit on a ✗.
+- **After the hook, sparingly**: at most ~4 in any 10 s (`npm run pace` flags more). Keep the ones that mean something —
+  a number landing, a keyword slam, a chapter turn, an object making its own sound (a drawer for a freezer, coins for
+  money). Drop the whoosh on every cut and the pop on every word: over ten minutes they become wallpaper, and the one
+  sound that matters no longer stands out. A beat of silence before a payoff does more than any hit.
 - Land hits 0–0.1 s **after** the keyword; risers peak on the hit (align "peak", slice the riser's tail).
 - New sound: `node tools/sfxinfo.ts --find=硬币|coin`, then `node tools/sfxinfo.ts "<file>"` (duration, loudest
   moment, transients), then add `{ file, align, peak, slice?, fade? }` to timeline `roles` (or sfx-roles.ts if reusable).

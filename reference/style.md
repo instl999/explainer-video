@@ -21,7 +21,44 @@
 - Label stand-in footage ("示意画面") when a person on screen is not who the voice names; show footnotes with sources
   and assumptions in small grey (`foot`) and keep them off the caption band.
 
+## The forms, and rotating them
+A long video on one kind of picture goes flat however good each frame is. Six forms, each with a job:
+| Form (`form:`) | Use it when the line… | Build it with |
+|---|---|---|
+| `scene` | shows a person, a place, a moment | footage through the camera, callouts and rings |
+| `board` | explains how something works | paper board, ink diagram, stamp |
+| `data` | states a figure | `darkCard` + `bigNumber` (one number, huge, counting up) or `barChart`; `source` under it |
+| `slam` | says the phrase people should repeat | `keywordSlam` over dimmed footage, gloss in yellow |
+| `collage` | compares two things or names an abstraction | `collage`: two or three torn photos on black, a tag each |
+| `chapter` | opens a section | `chapterCard`: number, title, the question the section answers |
+Rules: decide the form from the line's meaning before drawing anything; never the same form for more than ~20 s
+(footage ~45 s, and then with cuts); a data card or slam is a punctuation mark, 2–5 s, not a place to stay; one figure
+per data card. In 9:16 everything shows at ~65 % size, so a data card carries one number, not a table.
+
+## Long videos (anything over ~2.5 minutes)
+- **Cold open, 3–5 s.** The strongest number or picture of the whole piece first, unexplained, on a hard cut. A viewer
+  decides in the first seconds; show the best thing you have, not the first thing in the argument.
+- **A promise early, paid late.** Inside the first 30 s say what they will know by the end, and keep the best part for
+  the last third ("最后一个最反常识"). Come back to the promise by name when you pay it.
+- **Chapters every 1.5–2.5 minutes**, each opened by a chapter card whose `ask` is the question it answers, each ending
+  on the line that makes the next question necessary.
+- **A re-hook about once a minute**: a question, a number that contradicts the last one, a "但是". Tag it `"hook": true`.
+- **End on what comes next** (`nextUp`), not on a summary: series (上/下, 第N集) give a reason to follow.
+- Music changes at chapters, not inside them; a breath of near-silence under each chapter card.
+
+## The finish
+One grade over every frame (`"finish"` in script.json): a little contrast, saturation pulled to ~0.9, a cool tint in
+soft light, a vignette, light moving grain, the user's logo in a corner. It is what makes stock, generated and screen-
+recorded footage look like they belong to one video. Keep it subtle — if a still looks "filtered", halve the numbers.
+Captions sit above the finish and stay pure white/yellow.
+
+## Voice direction
+The engine's per-line `rate`, `pause`, `holds` and `instruction` are free; use them as a director would:
+fast (12–24) through the hook, lists and set-ups; slower (4–8) on the line that carries the point; 0.6–0.9 s of silence
+after a number or a twist; an `instruction` naming the stressed word. Never the whole script at one speed.
+
 ## The hook (first ~20 s)
+0. Before it: the cold open (above) when the video is long.
 1. Frame 0: an impact (`impacts` flash 0.5–0.6 + punch), a boom (`hitOpen`), voice by 0.35 s.
 2. Line 1 is the most surprising concrete thing: a counter-intuitive study result, a calculated number the viewer feels
    ("每天8小时，有4个多小时在替银行打工"), or a dare ("不信，现在就去打开你家冷冻室"). The user's own hook line if

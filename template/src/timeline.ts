@@ -15,7 +15,7 @@ function fit(clip: ClipId, src: number, t0: number, t1: number, pad = 0.35): num
   return clamp(avail / need, 0.68, 1.0);
 }
 const tr = (kind: Trans["kind"], d: number, dir: 1 | -1 = 1): Trans => ({ kind, d, dir });
-interface Draft { id: string; t0: number; clip?: ClipId; src?: number; speed?: number | "fit"; cam?: Shot["cam"]; grade?: Shot["grade"]; full?: boolean; world?: [number, number];
+interface Draft { id: string; t0: number; form?: Shot["form"]; clip?: ClipId; src?: number; speed?: number | "fit"; cam?: Shot["cam"]; grade?: Shot["grade"]; full?: boolean; world?: [number, number];
   board?: Shot["board"]; paint?: Shot["paint"]; hud?: Shot["hud"]; tin?: Trans }
 // Each shot runs from its t0 to the next shot's t0. A transition `tin` is centred on the cut; half of it must fit in
 // both neighbouring shots. Board shots (no clip) draw paper; `world: [2 * W, H]` + camera keys make a two-panel board.
@@ -26,7 +26,7 @@ const D: Draft[] = [
 export const shots: Shot[] = D.map((d, i) => {
   const t1 = i + 1 < D.length ? D[i + 1].t0 : END;
   const speed = d.speed === "fit" ? fit(d.clip!, d.src!, d.t0, t1) : d.speed;
-  return { id: d.id, t0: d.t0, t1, clip: d.clip, src: d.src, speed, cam: d.cam, grade: d.grade, full: d.full, world: d.world, board: d.board, paint: d.paint, hud: d.hud, tin: d.tin };
+  return { id: d.id, t0: d.t0, t1, form: d.form, clip: d.clip, src: d.src, speed, cam: d.cam, grade: d.grade, full: d.full, world: d.world, board: d.board, paint: d.paint, hud: d.hud, tin: d.tin };
 });
 
 export const overlays: Overlay[] = [

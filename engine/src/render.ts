@@ -14,6 +14,7 @@ import { createCanvas, ImageData, type Canvas } from "@napi-rs/canvas";
 import { FPS, H, PROJECT, W, clamp, E, hash, registerFonts } from "./common.ts";
 import { paper, paperVignette, type Ctx } from "./draw.ts";
 import { CLIPS, FrameReader, grab } from "./footage.ts";
+import { applyFinish } from "./finish.ts";
 import { applyCam, camAt, type Impact, type Overlay, type Shot, type Trans } from "./model.ts";
 import { ensureDir, ffmpegBin } from "./lib/util.ts";
 
@@ -96,7 +97,7 @@ async function renderShot(i: number, t: number, slot: number): Promise<Canvas> {
     paper(x, { grid: s.board?.grid, tone: s.board?.tone, w: world[0], h: world[1] });
     s.paint?.(x, { t, shot: s, foot });
     x.restore();
-    paperVignette(x, 0.9);
+    if (!s.form || s.form === "board") paperVignette(x, 0.9);   // the warm paper vignette would lift the corners of a dark card
   }
   s.hud?.(x, { t, shot: s, foot });
   x.restore();
@@ -216,6 +217,7 @@ export async function renderFrame(t: number, frameNo: number): Promise<Canvas> {
   for (const o of live) if ((o.z ?? 10) < 50) { octx.save(); o.paint(octx, t); octx.restore(); }
   octx.restore();
   if (im.flash > 0.002) { octx.save(); octx.globalAlpha = clamp(im.flash); octx.fillStyle = "#fff"; octx.fillRect(0, 0, W, H); octx.restore(); }
+  applyFinish(octx, out, frameNo);   // one grade, grain and logo over everything; captions (z ≥ 50) stay clean on top
   for (const o of live) if ((o.z ?? 10) >= 50) { octx.save(); o.paint(octx, t); octx.restore(); }
   return out;
 }

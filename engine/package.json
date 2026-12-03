@@ -12,6 +12,8 @@
     "preview": "node src/render.ts --sheet-every=1.5",
     "render": "node src/render.ts --jobs=4",
     "mix": "node src/audio.ts --mux",
+    "pace": "node tools/pace.ts",
+    "retention": "node tools/retention.ts",
     "qa": "node src/qa.ts",
     "review": "node tools/sheet.ts",
     "cover": "node src/cover.ts",

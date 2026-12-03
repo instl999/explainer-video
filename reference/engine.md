@@ -28,6 +28,11 @@ review/                scan sheets, previews, final sheets
   (`src/vertical.ts`). Defaults: title split at its first "：" into headline (white) + hook (yellow); frame = the first
   footage shot's `src` + 0.4 s; focus 0.5; font Display (得意黑, outlined). "Serif" = the heavy CJK serif from
   `SERIF_FONT` (no outline, serif digits) — also usable in scenes as `fam: "Serif"` (set `mixNum: false`).
+- Top level: `"locked": true` when the copy must not be rewritten. `"finish": { contrast 0–0.5, sat 0–1, tint "#hex",
+  tintA 0–0.4, vignette 0–0.6, grain 0–0.25, logo: { file, corner "tl"|"tr", w, a } }` — one look over every frame
+  (`src/finish.ts`); leave it out for none. Captions are drawn after it.
+- Per line: `"cold": true` (cold-open line), `"hook": true` (a re-hook), `"keys": ["词"]` (yellow in the captions),
+  `"en": ["…"]` (English caption line: one string per caption phrase; `node tools/pace.ts --cues` lists the phrases).
 - `rate` −50…100 (0 = normal, 10 default ≈ 5.5 字/s, 24 = fast hook). `pause` = silence after the line (free to change).
 - `holds` widen the gap after a phrase at its quietest 10 ms — free, no re-synthesis.
 - Normalisation: 4-digit years before 年 read digit by digit; `x%` → 百分之x; decimals; cardinals with 两 before measure
@@ -43,9 +48,11 @@ review/                scan sheets, previews, final sheets
 - Put all anchors in `export const T = {...}` at the top of scenes.ts; phrases must match the display text exactly.
 
 ## Shots (timeline.ts `D` → `shots`)
-`{ id, t0, clip?, src?, speed?|"fit", cam?, grade?, full?, world?, board?, paint?, hud?, tin? }`
+`{ id, t0, form?, clip?, src?, speed?|"fit", cam?, grade?, full?, world?, board?, paint?, hud?, tin? }`
 - Shot runs `t0 → next t0`. Footage shot: `clip` key from clips.ts + `src` (source seconds); `speed: "fit"` stretches
   0.68–1.0× so the clip covers the shot plus transition pads; a clip never plays past its end (freezes).
+- `form`: `"scene" | "board" | "collage" | "data" | "slam" | "chapter" | "end"` (default: scene with a clip, board
+  without). `tools/pace.ts` reads it; a board shot with any other form skips the warm paper vignette.
 - Board shot: no clip → paper (`board: { tone, grid }`). `world: [2*W, H]` gives a two-panel board; drive it with cam keys.
 - `cam`: keys `{ t, s, x, y, ease }` in world pixels (s ≥ 1 for footage). `push(t0, t1, s0, s1, [x,y], [x2,y2])` =
   slow push. Two keys 0.01 s apart = an instant jump (a "jump cut" inside one board, or a dive-through: zoom deep into
@@ -72,6 +79,11 @@ review/                scan sheets, previews, final sheets
   `arrow`, `ring`, `strike`, `marker`, `rr`, `dropShadow`, `card(ctx,x,y,w,h,{rot,a,s,fill,shadow},body)`, `glass`,
   `stamp(ctx,label,cx,cy,t,t0,{size,color,rot,sub})`, `seg7`, `icon(kind)` (person pill bottle coin clock heart lens
   bowl flame warn star check cross ticket doc bubble), `countUp`, `fmtInt`.
+- `forms.ts` (full-frame forms; draw on a board shot's `paint`, the slam on a footage shot's `hud`):
+  `darkCard(ctx)`, `bigNumber(ctx, t, t0, { value, decimals, prefix, suffix, label, note, color, x, y, size, align })`,
+  `barChart(ctx, t, t0, [{ label, value, color?, at? }], { unit, title, x, y, w, h, onDark })`, `source(ctx, s, t, t0)`,
+  `keywordSlam(ctx, t, t0, { word, gloss?, dim?, until? })`, `collage(ctx, t, t0, [{ img: still(sec, 900), x, y, w,
+  rot?, label?, at? }])`, `chapterCard(ctx, t, t0, { no, title, ask? })`, `nextUp(ctx, t, t0, { kicker?, title })`.
 - `kit.ts`: `say`/`sayC` (voice-synced pop type), `pill`, `callout` (label + leader line), `plate` (dark panel),
   `left/right/topShade`, `xMark`, `foot` (footnote), `rule`, `photo` (pinned polaroid), `popS`, `WT`/`INK` text presets.
 - `props.ts`: bolt, phoneIcon, bookIcon, penIcon, button3d, ecg, bell, lockIcon, eyeIcon, brain, bankIcon, clockFace,
@@ -97,4 +109,6 @@ review/                scan sheets, previews, final sheets
 ## Tools
 `npm run check [-- --tts]` · `npm run scan` / `node tools/scan.ts --frames=…` · `node tools/onsets.ts "<bgm>" a b` ·
 `node tools/sfxinfo.ts --find=…` / `<files>` · `node tools/vob.ts [--list]` · `npm run review` (final sheets) ·
+`npm run pace` (dead spots, flat runs, re-hooks, effect density, voice, captions; `-- --cues` lists caption phrases) ·
+`npm run retention -- <curve.csv>` (drops against lines, shots and forms → review/retention.md) ·
 `npm run qa` · `npm run cover` · `npm run vertical` · `npm run deliver [-- --name=…] [-- --no-covers]` · `npm run bgm` (scan the whole music library).

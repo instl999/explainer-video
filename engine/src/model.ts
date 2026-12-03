@@ -13,6 +13,8 @@ export interface Grade { dark?: number; sat?: number; tint?: string; tintA?: num
 export interface PaintArgs { t: number; shot: Shot; foot: Canvas | null }
 export interface Shot {
   id: string; t0: number; t1: number;
+  /** Which visual form the shot is (see forms.ts). Default: "scene" with a clip, "board" without. tools/pace.ts reads it. */
+  form?: "scene" | "board" | "collage" | "data" | "slam" | "chapter" | "end";
   clip?: ClipId; src?: number; speed?: number;
   /** Footage drawn full-frame through the camera (default when a clip is set); false hands the frame to `paint`. */
   full?: boolean;
