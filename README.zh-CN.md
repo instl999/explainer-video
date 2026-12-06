@@ -5,7 +5,7 @@
 
 一个 Claude Code Skill：把素材视频和文案剪成 16:9 中文财经讲解成片——重写钩子、核实事实、火山方舟配音、动效、自动配乐与音效、质检。
 
-相关项目：[douyin-paper-video-maker](https://github.com/instl999/douyin-paper-video-maker) · [vox-director](https://github.com/instl999/vox-director) · [douyin-daodaoshou-tool](https://github.com/instl999/douyin-daodaoshou-tool)
+相关项目：[studio-paper-collage-explainer](https://github.com/instl999/studio-paper-collage-explainer) · [vox-director](https://github.com/instl999/vox-director) · [studio-douyin-editor-drafts](https://github.com/instl999/studio-douyin-editor-drafts)
 
 [English](README.md)
 <!-- repository-catalog:end -->
@@ -37,7 +37,7 @@
 ## 安装
 
 ```bash
-git clone https://github.com/instl999/explainer-video "%USERPROFILE%/.claude/skills/explainer-video"
+git clone https://github.com/instl999/studio-explainer-from-footage "%USERPROFILE%/.claude/skills/explainer-video"
 ```
 
 设置都放在 **`%USERPROFILE%\.explainer-video\.env`**。第一次新建项目时，会按 [`.env.example`](.env.example) 自动生成这个文件，

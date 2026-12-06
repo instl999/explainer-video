@@ -5,7 +5,7 @@
 
 A Claude Code skill that turns source footage and a script into a finished 16:9 Chinese explainer video with a rewritten hook, fact checks, Volcano Ark TTS voice-over, motion graphics, auto-picked music and effects, and QA.
 
-Related projects: [douyin-paper-video-maker](https://github.com/instl999/douyin-paper-video-maker) · [vox-director](https://github.com/instl999/vox-director) · [douyin-daodaoshou-tool](https://github.com/instl999/douyin-daodaoshou-tool)
+Related projects: [studio-paper-collage-explainer](https://github.com/instl999/studio-paper-collage-explainer) · [vox-director](https://github.com/instl999/vox-director) · [studio-douyin-editor-drafts](https://github.com/instl999/studio-douyin-editor-drafts)
 
 [简体中文](README.zh-CN.md)
 <!-- repository-catalog:end -->
@@ -46,7 +46,7 @@ Narration costs about ¥0.1 per minute and is cached, so previews and re-renders
 ## Install
 
 ```bash
-git clone https://github.com/instl999/explainer-video "%USERPROFILE%/.claude/skills/explainer-video"
+git clone https://github.com/instl999/studio-explainer-from-footage "%USERPROFILE%/.claude/skills/explainer-video"
 ```
 
 Settings live in **`%USERPROFILE%\.explainer-video\.env`**. The first project you create writes this file from
